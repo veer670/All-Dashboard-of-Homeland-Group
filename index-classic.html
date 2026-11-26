@@ -175,7 +175,7 @@
       <div>
         <div class="eyebrow">Homeland Group · Command Centre</div>
         <h1><span id="greet">Welcome</span>,<br><em>Team Homeland</em></h1>
-        <p>Saare dashboards ek jagah — kholo, dekho, kaam karo.</p>
+        <p>All your dashboards in one place — open, view and get to work.</p>
       </div>
       <label class="search">
         <svg class="s-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -193,12 +193,12 @@
   </div>
 
   <div id="list"></div>
-  <div class="empty" id="empty"><b>Koi dashboard nahi mila</b>Search me kuch aur likh kar dekho.</div>
+  <div class="empty" id="empty"><b>No dashboard found</b>Try a different search.</div>
 </div>
 
 <footer>
   <span>© <span id="yr"></span> Homeland Group · Internal dashboards</span>
-  <span><span id="liveTag" style="display:none;color:#2F7D4F;font-weight:700;margin-right:10px">● Live — file save karte hi page update</span>Tip: <b>/</b> se search · <b>Esc</b> se wapas</span>
+  <span><span id="liveTag" style="display:none;color:#2F7D4F;font-weight:700;margin-right:10px">● Live — page updates as soon as a file is saved</span>Tip: <b>/</b> to search · <b>Esc</b> to go back</span>
 </footer>
 
 <!-- In-page viewer -->
@@ -221,8 +221,8 @@
     <iframe id="vFrame" title="Dashboard" referrerpolicy="no-referrer-when-downgrade" allow="clipboard-write; camera; fullscreen"></iframe>
     <div class="v-load" id="vLoad"><div><div class="spin"></div><p id="vLoadTxt">Loading…</p></div></div>
     <div class="v-hint" id="vHint">
-      <span>Page blank dikh raha hai ya login nahi ho raha?</span>
-      <a id="vHintLink" target="_blank" rel="noopener">New tab me kholo ↗</a>
+      <span>Page blank, or login not working?</span>
+      <a id="vHintLink" target="_blank" rel="noopener">Open in new tab ↗</a>
       <button id="vHintX" aria-label="Close">✕</button>
     </div>
   </div>
@@ -230,7 +230,7 @@
 
 <script>
 /* =====================================================================
-   DASHBOARDS LIST — naya dashboard jodna ho to bas yahan ek block add karo
+   DASHBOARDS LIST — to add a new dashboard, just add one block here
    icon options: clipboard, drop, folder, visitor, users, bolt, chart, building
    ===================================================================== */
 const DASHBOARDS = [
@@ -239,7 +239,7 @@ const DASHBOARDS = [
     name: "FMS Dashboard",
     url: "https://fms-dashboard-ten.vercel.app/login.html",
     category: "Site Operations",
-    desc: "Field management (ASAP) — site tasks, activities aur unka status ek jagah.",
+    desc: "Field management (ASAP) — site tasks, activities and their status in one place.",
     icon: "clipboard",
     color: "#1F3A5F",
     login: true
@@ -249,7 +249,7 @@ const DASHBOARDS = [
     name: "Water Proofing Dashboard",
     url: "https://homeland-wp-dashboard.vercel.app/",
     category: "Construction",
-    desc: "Waterproofing status — Towers 1–6, Club Area, WTP aur STP ka progress.",
+    desc: "Waterproofing status — progress across Towers 1–6, Club Area, WTP and STP.",
     icon: "drop",
     color: "#1E7A8C",
     login: true
@@ -259,7 +259,7 @@ const DASHBOARDS = [
     name: "MEP Dashboard",
     url: "https://dashboard-of-mep.vercel.app/",
     category: "Construction",
-    desc: "MEP work progress — Tower aur Trade wise filter ke saath live status.",
+    desc: "MEP work progress — live status with Tower and Trade filters.",
     icon: "bolt",
     color: "#B8863B"
   },
@@ -278,7 +278,7 @@ const DASHBOARDS = [
     name: "File Tracker Dashboard",
     url: "https://file-tracker-five.vercel.app/",
     category: "Office & Admin",
-    desc: "Physical file register — har file ka QR, issue aur return log.",
+    desc: "Physical file register — a QR code for every file, with issue and return log.",
     icon: "folder",
     color: "#8A5A2B",
     login: true
@@ -288,7 +288,7 @@ const DASHBOARDS = [
     name: "Visitor Dashboard",
     url: "https://homeland-visitor.vercel.app/login.html?next=qr.html",
     category: "Office & Admin",
-    desc: "QR visitor entry — office me kaun hai, check-out aur daily reports.",
+    desc: "QR visitor entry — who is in the office, check-outs and daily reports.",
     icon: "visitor",
     color: "#5B4B8A",
     login: true
@@ -296,8 +296,8 @@ const DASHBOARDS = [
 ];
 
 /* ----------------------- Office photo (hero) -----------------------
-   Office ki photo isi folder me "office.jpg" naam se rakho
-   (office.jpeg / office.png / office.webp bhi chalega). Na mile to plain navy background.  */
+   Put the office photo in this folder named "office.jpg"
+   (office.jpeg / office.png / office.webp also work). If none is found, the header stays plain navy.  */
 const OFFICE_IMAGES = ["office.webp","office.jpg","office.jpeg","office.png","Office.jpg","Office.jpeg","Office.png","OFFICE.jpg","OFFICE.JPG","office.JPG","office.PNG"];
 (function loadOffice(i){
   if(i >= OFFICE_IMAGES.length) return;
@@ -484,8 +484,8 @@ document.addEventListener("keydown", e => {
 });
 document.getElementById("q").addEventListener("input", renderList);
 
-/* ------------------- Live reload (sirf localhost par) -------------------
-   index.html ya office photo me koi bhi change save karte hi page apne aap refresh ho jata hai. */
+/* ------------------- Live reload (localhost only) -------------------
+   Saving any change to index.html or the office photo refreshes the page automatically. */
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   document.getElementById("liveTag").style.display = "inline";
   const WATCH = ["index.html", ...OFFICE_IMAGES.slice(0, 4)];

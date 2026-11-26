@@ -270,10 +270,10 @@
   <aside class="side">
     <div class="eyebrow"><i></i><span><span id="greet">Welcome</span>, Team Homeland</span></div>
     <h1>Every dashboard.<br><em>One</em> command centre.</h1>
-    <p class="lead">Site, construction aur office — <b>saare live dashboards ek jagah</b>. Ek click me kholo, ya yahin andar dekho.</p>
+    <p class="lead">Site, construction and office — <b>all live dashboards in one place</b>. Open any of them in one click, or view them right here.</p>
     <button class="search" id="heroSearch">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dashboard search karo…</span>
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search dashboards…</span>
       <span class="k"><kbd>Ctrl</kbd><kbd>K</kbd></span>
     </button>
     <div class="frame">
@@ -291,7 +291,7 @@
 
   <section class="board" id="dash">
     <div class="board-head">
-      <div><h2>Your <em>dashboards</em></h2><p>Card par click karke kholo · <kbd>Esc</kbd> se wapas</p></div>
+      <div><h2>Your <em>dashboards</em></h2><p>Click a card to open it · <kbd>Esc</kbd> to go back</p></div>
       <div class="tabs" id="tabs"><span class="ind" id="ind"></span></div>
     </div>
     <div class="bento" id="bento"></div>
@@ -304,11 +304,11 @@
   <div class="pal-box">
     <div class="pal-in">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3AFC2" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="palQ" placeholder="Dashboard ka naam likho…" autocomplete="off">
+      <input id="palQ" placeholder="Type a dashboard name…" autocomplete="off">
       <kbd>Esc</kbd>
     </div>
     <div class="pal-list" id="palList"></div>
-    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> chuno</span><span><kbd>Enter</kbd> naye tab me</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> yahin dekho</span></div>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> select</span><span><kbd>Enter</kbd> open in new tab</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> view here</span></div>
   </div>
 </div>
 
@@ -325,38 +325,38 @@
   <div class="v-body">
     <iframe id="vFrame" title="Dashboard" allow="clipboard-write; camera; fullscreen"></iframe>
     <div class="v-load" id="vLoad"><div><div class="spin"></div><p id="vLoadTxt">Loading…</p></div></div>
-    <div class="v-hint" id="vHint"><span>Page blank dikh raha hai ya login nahi ho raha?</span><a id="vHintLink" target="_blank" rel="noopener">New tab me kholo ↗</a><button id="vHintX" aria-label="Close">✕</button></div>
+    <div class="v-hint" id="vHint"><span>Page blank, or login not working?</span><a id="vHintLink" target="_blank" rel="noopener">Open in new tab ↗</a><button id="vHintX" aria-label="Close">✕</button></div>
   </div>
 </div>
 
 <script>
 /* =====================================================================
-   DASHBOARDS LIST — naya dashboard jodna ho to bas yahan ek block add karo
+   DASHBOARDS LIST — to add a new dashboard, just add one block here
    icon options: clipboard, drop, folder, visitor, users, bolt, chart, building
-   image: "fms.jpg"  -> (optional) card me illustration ki jagah apni photo dikhani ho to
+   image: "fms.jpg"  -> (optional) show your own photo in the card instead of the illustration
    ===================================================================== */
 const DASHBOARDS = [
   { id:"fms", name:"FMS Dashboard", url:"https://fms-dashboard-ten.vercel.app/login.html",
-    category:"Site Operations", desc:"Field management (ASAP) — site tasks, activities aur unka status ek jagah.",
+    category:"Site Operations", desc:"Field management (ASAP) — site tasks, activities and their status in one place.",
     icon:"clipboard", color:"#4A7BC0", login:true },
   { id:"mep", name:"MEP Dashboard", url:"https://dashboard-of-mep.vercel.app/",
-    category:"Construction", desc:"MEP work progress — Tower aur Trade wise filter ke saath live status.",
+    category:"Construction", desc:"MEP work progress — live status with Tower and Trade filters.",
     icon:"bolt", color:"#D9A246" },
   { id:"waterproofing", name:"Water Proofing", url:"https://homeland-wp-dashboard.vercel.app/",
-    category:"Construction", desc:"Waterproofing status — Towers 1–6, Club Area, WTP aur STP ka progress.",
+    category:"Construction", desc:"Waterproofing status — progress across Towers 1–6, Club Area, WTP and STP.",
     icon:"drop", color:"#2FA3B5", login:true },
   { id:"manpower", name:"Manpower", url:"https://homeland-manpower.vercel.app/#/",
     category:"Site Operations", desc:"Contractor manpower — Team › Department › Contractor.",
     icon:"users", color:"#3FA66B", login:true },
   { id:"file-tracker", name:"File Tracker", url:"https://file-tracker-five.vercel.app/",
-    category:"Office & Admin", desc:"Physical file register — har file ka QR, issue aur return log.",
+    category:"Office & Admin", desc:"Physical file register — a QR code for every file, with issue and return log.",
     icon:"folder", color:"#C27A45", login:true },
   { id:"visitor", name:"Visitor Entry", url:"https://homeland-visitor.vercel.app/login.html?next=qr.html",
-    category:"Office & Admin", desc:"QR visitor entry — office me kaun hai, check-out aur daily reports.",
+    category:"Office & Admin", desc:"QR visitor entry — who is in the office, check-outs and daily reports.",
     icon:"visitor", color:"#8E78D6", login:true }
 ];
 
-/* Office ki photo isi folder me "office.webp" / "office.jpg" / "office.png" naam se rakho */
+/* Put the office photo in this folder as "office.webp" / "office.jpg" / "office.png" */
 const OFFICE_IMAGES = ["office.webp","office.jpg","office.jpeg","office.png","Office.jpg","Office.png","OFFICE.jpg","OFFICE.JPG"];
 
 /* ------------------------------ Icons ------------------------------ */
@@ -588,7 +588,7 @@ function renderPal(){
       <div class="pi">${svg(d.icon, 20, 2)}</div>
       <div><b>${esc(d.name)}</b><small>${esc(d.category)} · ${esc(host(d.url))}</small></div>
       <span class="go">Enter ↵</span>
-    </div>`).join("") : '<div class="pal-empty">Koi dashboard nahi mila</div>';
+    </div>`).join("") : '<div class="pal-empty">No dashboard found</div>';
   document.querySelectorAll(".pal-it").forEach(el => {
     el.onmouseenter = () => { palSel = +el.dataset.i; document.querySelectorAll(".pal-it").forEach((x,j) => x.classList.toggle("on", j===palSel)); };
     el.onclick = e => pick(e.shiftKey);
@@ -653,7 +653,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape"){ if ($("pal").classList.contains("open")) closePal(); else if (V.cur) closeViewer(); }
 });
 
-/* ------------------- Live reload (sirf localhost par) ------------------- */
+/* ------------------- Live reload (localhost only) ------------------- */
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   $("liveTag").style.display = "inline";
   const WATCH = ["index.html", ...OFFICE_IMAGES.slice(0, 4)];
