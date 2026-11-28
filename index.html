@@ -172,6 +172,8 @@
   .addb{color:var(--ink);border-color:transparent;background:linear-gradient(135deg,var(--gold-3),var(--gold));box-shadow:0 8px 22px rgba(201,151,63,.3)}
   .addb:hover{color:var(--ink);filter:brightness(1.07)}
   @media (max-width:1500px){ .addb .lbl{display:none} .tab{padding:0 11px} .mbtn{padding:0 12px} .board-head{gap:10px} }
+  .pw-only{display:none}
+  body.managing .pw-only{display:inline-flex}
   .addb .pl{font-size:19px;font-weight:500;line-height:1;margin-top:-2px}
   .t-mng{display:none;position:relative;z-index:3;gap:6px;margin-top:auto;padding-top:clamp(10px,1.4vh,14px)}
   body.managing .t-mng{display:flex}
@@ -360,6 +362,7 @@
       <div class="bh-r">
         <div class="tabs" id="tabs"><span class="ind" id="ind"></span></div>
         <button class="mbtn addb" id="addBtn" title="Add dashboard"><span class="pl">+</span> Add<span class="lbl">&nbsp;dashboard</span></button>
+        <button class="mbtn pw-only" id="pwBtn" title="Change admin password">🔑</button>
         <button class="mbtn" id="manageBtn" style="display:none"></button>
       </div>
     </div>
@@ -388,17 +391,16 @@
     </div>
   </form>
 </div>
-<div class="dlg" id="info">
-  <div class="dlg-box" style="max-width:460px">
-    <div class="dlg-head"><h3>Add a dashboard</h3><button type="button" class="ib" id="infoX" aria-label="Close">✕</button></div>
-    <div class="dlg-body" style="font-size:14.5px;line-height:1.6;color:var(--muted)">
-      <p>New dashboards are added from the hub running on <b style="color:var(--text)">your PC</b>, so that nobody can change the live site from a browser.</p>
-      <p><b style="color:var(--gold-2)">1.</b> Double-click <b style="color:var(--text)">start-hub.bat</b> in the All-Dashboard folder.<br>
-         <b style="color:var(--gold-2)">2.</b> On <b style="color:var(--text)">localhost:6194</b>, click <b style="color:var(--text)">+ Add dashboard</b>, fill the form and save.<br>
-         <b style="color:var(--gold-2)">3.</b> Run <b style="color:var(--text)">git push</b> to publish it here.</p>
+<div class="dlg" id="login">
+  <form class="dlg-box" id="loginForm" style="max-width:420px" autocomplete="off">
+    <div class="dlg-head"><h3>Admin password</h3><button type="button" class="ib" id="loginX" aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <p style="font-size:14px;color:var(--muted);line-height:1.55">Only admins can add or change dashboards. Enter the hub admin password to continue.</p>
+      <label class="fl">Password<input id="loginPw" type="password" placeholder="Admin password"></label>
+      <div class="ferr" id="loginErr"></div>
     </div>
-    <div class="dlg-foot"><span></span><a class="btn btn-gold" href="http://localhost:6194/" style="flex:0 0 auto;min-width:200px">Open localhost:6194</a></div>
-  </div>
+    <div class="dlg-foot"><span></span><button type="submit" class="btn btn-gold" id="loginGo">Unlock</button></div>
+  </form>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -461,6 +463,8 @@ const DEFAULT_DASHBOARDS = [
 ];
 let DASHBOARDS = DEFAULT_DASHBOARDS.slice();   // replaced by dashboards.json when it loads
 const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+/* Shared online list (Supabase). The publishable key is meant to be public; changes need the admin password. */
+const HUB_DB = { url: "https://egkvwrculsgsplhffzbu.supabase.co", key: "sb_publishable_3rPHj2ga9c4E3vMczKphlA_pYcdaeB3" };
 
 /* Put the office photo in this folder as "office.webp" / "office.jpg" / "office.png" */
 const OFFICE_IMAGES = ["office.webp","office.jpg","office.jpeg","office.png","Office.jpg","Office.png","OFFICE.jpg","OFFICE.JPG"];
@@ -719,9 +723,61 @@ function renderBento(){
 function markOpened(id){ lastOpened = id; store.set("hg-last", id); }
 
 
+
+/* ------------------------- Online list + admin ------------------------- */
+let adminPw = null;
+try { adminPw = sessionStorage.getItem("hg-admin"); } catch(e){}
+let afterLogin = null;
+const dbHeaders = () => ({ apikey: HUB_DB.key, Authorization: "Bearer " + HUB_DB.key, "Content-Type": "application/json" });
+async function dbLoad(){
+  const r = await fetch(HUB_DB.url + "/rest/v1/hub_dashboards?id=eq.1&select=data", { headers: dbHeaders(), cache: "no-store" });
+  if (!r.ok) throw new Error("db " + r.status);
+  const rows = await r.json();
+  return rows.length && Array.isArray(rows[0].data) ? rows[0].data : null;
+}
+async function rpc(fn, args){
+  const r = await fetch(HUB_DB.url + "/rest/v1/rpc/" + fn, { method:"POST", headers: dbHeaders(), body: JSON.stringify(args) });
+  const t = await r.text();
+  if (!r.ok) { let m = t; try { m = JSON.parse(t).message || t; } catch(e){} throw new Error(m); }
+  return t ? JSON.parse(t) : null;
+}
+function requireAdmin(cb){
+  if (adminPw) return cb();
+  afterLogin = cb;
+  $("loginPw").value = ""; $("loginErr").textContent = "";
+  $("login").classList.add("open"); setTimeout(() => $("loginPw").focus(), 40);
+}
+function closeLogin(){ $("login").classList.remove("open"); afterLogin = null; }
+async function submitLogin(e){
+  e.preventDefault();
+  const pw = $("loginPw").value;
+  if (!pw) return $("loginErr").textContent = "Please enter the password.";
+  $("loginGo").disabled = true; $("loginErr").textContent = "";
+  try {
+    const ok = await rpc("hub_check", { p_password: pw });
+    if (!ok) { $("loginErr").textContent = "Wrong password. Please try again."; return; }
+    adminPw = pw; try { sessionStorage.setItem("hg-admin", pw); } catch(e){}
+    const cb = afterLogin; $("login").classList.remove("open"); afterLogin = null;
+    if (cb) cb();
+  } catch(err) {
+    $("loginErr").textContent = /hub_check|function|schema cache/i.test(err.message) ? "The online database is not set up yet (run supabase-hub.sql once)." : "Could not connect. Check your internet and try again.";
+  } finally { $("loginGo").disabled = false; }
+}
+async function changePassword(){
+  const n1 = prompt("New admin password (at least 8 characters):"); if (n1 === null) return;
+  if (n1.length < 8) return toast("Password must be at least 8 characters.", true);
+  const n2 = prompt("Type the new password again:"); if (n2 === null) return;
+  if (n1 !== n2) return toast("The two passwords did not match. Nothing changed.", true);
+  try {
+    await rpc("hub_change_password", { p_old: adminPw, p_new: n1 });
+    adminPw = n1; try { sessionStorage.setItem("hg-admin", n1); } catch(e){}
+    toast("Admin password changed.");
+  } catch(err) { toast("Could not change the password: " + esc(err.message), true); }
+}
+
 /* ------------------------- Manage dashboards ------------------------- */
 let managing = false;
-try { managing = IS_LOCAL && sessionStorage.getItem("hg-manage") === "1"; } catch(e){}
+try { managing = sessionStorage.getItem("hg-manage") === "1" && !!sessionStorage.getItem("hg-admin"); } catch(e){}
 const COLORS = ["#4A7BC0","#D9A246","#2FA3B5","#3FA66B","#C27A45","#8E78D6","#D9576B","#5FA8E8"];
 let editId = null;
 
@@ -740,15 +796,23 @@ function toast(msg, bad){
 }
 
 async function saveAll(okMsg){
+  if (!adminPw) { toast("Please unlock with the admin password first.", true); return false; }
   try {
-    const r = await fetch("/api/dashboards", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(DASHBOARDS, null, 2) });
-    if (!r.ok) throw new Error(await r.text() || r.status);
-    toast(okMsg + " Saved to <b>dashboards.json</b> — run <b>git push</b> to publish it live.");
-    return true;
-  } catch(e) {
-    toast("Could not save. Close the hub's black window and start <b>start-hub.bat</b> again, then retry.", true);
+    await rpc("hub_save", { p_password: adminPw, p_data: DASHBOARDS });
+  } catch(err) {
+    if (/wrong_password/.test(err.message)) {
+      adminPw = null; try { sessionStorage.removeItem("hg-admin"); } catch(e){}
+      toast("Admin password is no longer valid. Please unlock again.", true);
+    } else if (/bad_data/.test(err.message)) {
+      toast("Every dashboard needs a name and a link starting with https://", true);
+    } else {
+      toast("Could not save online. Check your internet and try again.", true);
+    }
     return false;
   }
+  if (IS_LOCAL) fetch("/api/dashboards", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(DASHBOARDS, null, 2) }).catch(() => {});
+  toast(okMsg + " It is live for everyone now.");
+  return true;
 }
 
 function refreshAll(){ recomputeCats(); $("fCount").textContent = DASHBOARDS.length; renderStats(); renderTabs(); renderBento(); }
@@ -899,7 +963,8 @@ $("vHintX").onclick = () => V.hint.classList.remove("show");
 /* ---------------------------- Keyboard ---------------------------- */
 document.addEventListener("keydown", e => {
   const typing = /input|textarea/i.test(document.activeElement.tagName);
-  if (e.key === "Escape" && $("info").classList.contains("open")) { $("info").classList.remove("open"); return; }
+  if (e.key === "Escape" && $("login").classList.contains("open")) { closeLogin(); return; }
+  if ($("login").classList.contains("open")) return;
   if ($("dlg").classList.contains("open") && e.key !== "Escape") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("pal").classList.contains("open") ? closePal() : openPal(); return; }
   if (e.key === "/" && !typing && !V.cur){ e.preventDefault(); openPal(); return; }
@@ -919,22 +984,36 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   setInterval(async () => { try { const now = await sig(); if (base === null) base = now; else if (now !== base) location.reload(); } catch(e){} }, 1500);
 }
 
+/* Keep the list fresh for viewers: re-check the online list every minute */
+setInterval(async () => {
+  if (managing || V.cur || document.querySelector(".dlg.open, .pal.open")) return;
+  try {
+    const list = await dbLoad();
+    if (list && list.length && JSON.stringify(list) !== JSON.stringify(DASHBOARDS)) { DASHBOARDS = list; refreshAll(); }
+  } catch(e){}
+}, 60000);
+
 /* ------------------------------ Init ------------------------------ */
 $("manageBtn").innerHTML = MANAGE_LABEL;
-$("manageBtn").style.display = IS_LOCAL ? "" : "none";
-$("manageBtn").onclick = () => setManaging(!managing);
-$("addBtn").onclick = () => IS_LOCAL ? openForm(null) : $("info").classList.add("open");
-$("infoX").onclick = () => $("info").classList.remove("open");
-$("info").addEventListener("click", e => { if (e.target.id === "info") $("info").classList.remove("open"); });
+$("manageBtn").style.display = "";
+$("manageBtn").onclick = () => managing ? setManaging(false) : requireAdmin(() => setManaging(true));
+$("addBtn").onclick = () => requireAdmin(() => openForm(null));
+$("pwBtn").onclick = changePassword;
+$("loginForm").addEventListener("submit", submitLogin);
+$("loginX").onclick = closeLogin;
+$("login").addEventListener("click", e => { if (e.target.id === "login") closeLogin(); });
 $("dlgForm").addEventListener("submit", submitForm);
 $("fCancel").onclick = closeForm;
 $("fDelete").onclick = () => editId && removeDash(editId);
 $("dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeForm(); });
 
-fetch("dashboards.json?_=" + Date.now(), { cache:"no-store" })
+const loadFile = () => fetch("dashboards.json?_=" + Date.now(), { cache:"no-store" })
   .then(r => r.ok ? r.json() : null)
   .then(j => { if (Array.isArray(j) && j.length) DASHBOARDS = j; })
-  .catch(() => {})
+  .catch(() => {});
+dbLoad()
+  .then(list => { if (list && list.length) DASHBOARDS = list; else return loadFile(); })
+  .catch(loadFile)
   .finally(() => {
     recomputeCats();
     $("fCount").textContent = DASHBOARDS.length;

@@ -2,21 +2,20 @@
 
 One hub page with links to every Homeland Group dashboard. It is a single `index.html` file, so it needs no build step.
 
-## Add, edit or remove a dashboard (easy way)
-1. Start the hub on your PC (`start-hub.bat`) and open http://localhost:6194
-2. Click **Manage** (top right). Use **+ Add dashboard** to add a new one, or the
-   **Edit**, **‹ ›** (move) and 🗑 (remove) buttons on any card.
-3. Click **Save dashboard**. The list is saved in `dashboards.json`.
-4. Publish it to the live site:
-   ```
-   git add .
-   git commit -m "Update dashboards"
-   git push
-   ```
-The **Manage** button only shows on localhost, so nobody can change the live site from the browser.
+## Add, edit or remove a dashboard
+Works on the live site and on localhost.
+1. Click **+ Add** (top right) to add a dashboard, or **Manage** to edit, move (‹ ›) or remove cards.
+2. Enter the hub **admin password** once (it is remembered until you close the tab).
+3. Fill the form and click **Save dashboard**. It is live for everyone straight away.
+   Other people see it the next time the page refreshes (it also re-checks every minute).
 
-## Add a dashboard by hand (advanced)
-Add a block like this to `dashboards.json`:
+The list is stored online in the Supabase project used by the Visitor app (table `hub_dashboards`).
+One-time setup: run `supabase-hub.sql` in Supabase > SQL Editor. That file holds the first admin
+password, so it is kept out of GitHub (.gitignore). Change the password any time with the 🔑 button
+in Manage mode. If the online list is unavailable, the hub falls back to `dashboards.json`.
+
+## Fallback list (advanced)
+`dashboards.json` is only used if the online list cannot be loaded. Each entry looks like this:
 
 ```json
 {
