@@ -1,0 +1,61 @@
+[
+  {
+    "id": "fms",
+    "name": "FMS Dashboard",
+    "url": "https://fms-dashboard-ten.vercel.app/login.html",
+    "category": "Site Operations",
+    "desc": "Field management (ASAP) — site tasks, activities and their status in one place.",
+    "icon": "clipboard",
+    "color": "#4A7BC0",
+    "login": true
+  },
+  {
+    "id": "mep",
+    "name": "MEP Dashboard",
+    "url": "https://dashboard-of-mep.vercel.app/",
+    "category": "Construction",
+    "desc": "MEP work progress — live status with Tower and Trade filters.",
+    "icon": "bolt",
+    "color": "#D9A246"
+  },
+  {
+    "id": "waterproofing",
+    "name": "Water Proofing",
+    "url": "https://homeland-wp-dashboard.vercel.app/",
+    "category": "Construction",
+    "desc": "Waterproofing status — progress across Towers 1–6, Club Area, WTP and STP.",
+    "icon": "drop",
+    "color": "#2FA3B5",
+    "login": true
+  },
+  {
+    "id": "manpower",
+    "name": "Manpower",
+    "url": "https://homeland-manpower.vercel.app/#/",
+    "category": "Site Operations",
+    "desc": "Contractor manpower — Team › Department › Contractor.",
+    "icon": "users",
+    "color": "#3FA66B",
+    "login": true
+  },
+  {
+    "id": "file-tracker",
+    "name": "File Tracker",
+    "url": "https://file-tracker-five.vercel.app/",
+    "category": "Office & Admin",
+    "desc": "Physical file register — a QR code for every file, with issue and return log.",
+    "icon": "folder",
+    "color": "#C27A45",
+    "login": true
+  },
+  {
+    "id": "visitor",
+    "name": "Visitor Entry",
+    "url": "https://homeland-visitor.vercel.app/login.html?next=qr.html",
+    "category": "Office & Admin",
+    "desc": "QR visitor entry — who is in the office, check-outs and daily reports.",
+    "icon": "visitor",
+    "color": "#8E78D6",
+    "login": true
+  }
+]

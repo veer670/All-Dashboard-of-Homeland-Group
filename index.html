@@ -163,6 +163,71 @@
   .art .dash{animation:dash 1.6s linear infinite}
   @keyframes dash{to{stroke-dashoffset:-20}}
 
+
+  /* ---------- Manage mode ---------- */
+  .bh-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mbtn{height:42px;padding:0 14px;border-radius:13px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--edge);color:var(--muted);transition:all .2s;white-space:nowrap}
+  .mbtn:hover{border-color:var(--edge-2);color:var(--text)}
+  .mbtn.on{background:linear-gradient(135deg,var(--gold-3),var(--gold));color:var(--ink);border-color:transparent}
+  .addb{color:var(--ink);border-color:transparent;background:linear-gradient(135deg,var(--gold-3),var(--gold));box-shadow:0 8px 22px rgba(201,151,63,.3)}
+  .addb:hover{color:var(--ink);filter:brightness(1.07)}
+  @media (max-width:1500px){ .addb .lbl{display:none} .tab{padding:0 11px} .mbtn{padding:0 12px} .board-head{gap:10px} }
+  .addb .pl{font-size:19px;font-weight:500;line-height:1;margin-top:-2px}
+  .t-mng{display:none;position:relative;z-index:3;gap:6px;margin-top:auto;padding-top:clamp(10px,1.4vh,14px)}
+  body.managing .t-mng{display:flex}
+  body.managing .t-act,body.managing .recent{display:none}
+  .mi{flex:none;width:clamp(36px,4.8vh,42px);height:clamp(36px,4.8vh,42px);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(11,20,36,.7);border:1px solid var(--edge);color:var(--text);font-size:18px;font-weight:600;line-height:1;transition:all .2s}
+  .mi.wide{flex:1;width:auto;font-size:13.5px;font-weight:700;color:var(--gold-2);border-color:var(--edge-2)}
+  .mi:hover{border-color:var(--edge-2);color:var(--gold-2)}
+  .mi.del:hover{border-color:#E5677A;color:#FF8C9B}
+  body.managing .tile:not(.add-tile){border-style:dashed;border-color:rgba(231,194,122,.35)}
+  .add-tile{align-items:center;justify-content:center;text-align:center;gap:8px;border:2px dashed rgba(231,194,122,.45)!important;background:rgba(231,194,122,.04);cursor:pointer;color:var(--muted)}
+  .add-tile:hover{background:rgba(231,194,122,.09);color:var(--text)}
+  .add-tile .plus{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:300;color:var(--ink);background:linear-gradient(135deg,var(--gold-3),var(--gold));box-shadow:0 10px 30px rgba(201,151,63,.35)}
+  .add-tile b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--text)}
+  .add-tile small{font-size:12.5px}
+  .t-top>div:nth-child(2){min-width:0}
+  .t-top h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .t-top .cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bento[data-cols="4"] .t-top h3{font-size:clamp(17px,2.4vh,21px)}
+  .bento[data-cols="4"] .t-ic{width:40px;height:40px;border-radius:12px}
+  .bento[data-cols="4"] .t-ic svg{width:20px;height:20px}
+  .bento[data-cols="4"] .t-top{gap:11px}
+  .bento[data-cols="4"] .t-top .cat{letter-spacing:.7px}
+  .bento[data-cols="4"] .btn{padding:0 10px;font-size:13px}
+  .bento.scroll{grid-template-rows:none;grid-auto-rows:minmax(230px,1fr);overflow-y:auto;padding-right:4px}
+
+  .dlg{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,16,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .dlg.open{display:flex;animation:fade .18s}
+  .dlg-box{width:100%;max-width:520px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:22px;background:rgba(13,22,38,.96);border:1px solid var(--edge);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+  .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--edge)}
+  .dlg-head h3{font-family:var(--serif);font-weight:500;font-size:22px}
+  .dlg-body{padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:13px}
+  .fl{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-2)}
+  .fl input,.fl textarea{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:11px;padding:10px 12px;outline:none;resize:none;transition:border-color .2s}
+  .fl input:focus,.fl textarea:focus{border-color:var(--gold-2)}
+  .fl input::placeholder,.fl textarea::placeholder{color:var(--dim)}
+  .icos,.sws{display:flex;flex-wrap:wrap;gap:8px}
+  .ico input,.sw input{position:absolute;opacity:0;pointer-events:none}
+  .ico span{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--edge);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all .15s}
+  .ico input:checked+span{border-color:var(--gold-2);color:var(--gold-2);background:rgba(231,194,122,.12)}
+  .sw{position:relative}
+  .sw span{width:30px;height:30px;border-radius:50%;display:block;cursor:pointer;border:2px solid transparent;box-shadow:0 0 0 1px var(--edge)}
+  .sw input:checked+span{border-color:#fff;box-shadow:0 0 0 2px var(--gold-2)}
+  .sw.custom span{display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--muted);font-size:18px}
+  .sw.custom input{opacity:0;position:absolute;inset:0;width:30px;height:30px;cursor:pointer;pointer-events:auto}
+  .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text);cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:var(--gold)}
+  .ferr{min-height:16px;font-size:13px;color:#FF8C9B}
+  .dlg-foot{display:flex;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--edge)}
+  .dlg-foot .btn-gold{flex:0 0 auto;min-width:170px}
+  .btn-danger{border:1px solid rgba(229,103,122,.45);color:#FF8C9B;background:rgba(229,103,122,.08)}
+  .btn-danger:hover{background:rgba(229,103,122,.16)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:80;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:rgba(13,22,38,.96);border:1px solid rgba(61,220,132,.45);color:var(--text);font-size:13.5px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .3s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.bad{border-color:rgba(229,103,122,.6)}
+  .toast b{color:var(--gold-2)}
+
   /* Short screens: hide the less important bits so everything still fits */
   @media (max-height:760px) and (min-width:1041px){
     .lead{display:none}
@@ -292,12 +357,50 @@
   <section class="board" id="dash">
     <div class="board-head">
       <div><h2>Your <em>dashboards</em></h2><p>Click a card to open it · <kbd>Esc</kbd> to go back</p></div>
-      <div class="tabs" id="tabs"><span class="ind" id="ind"></span></div>
+      <div class="bh-r">
+        <div class="tabs" id="tabs"><span class="ind" id="ind"></span></div>
+        <button class="mbtn addb" id="addBtn" title="Add dashboard"><span class="pl">+</span> Add<span class="lbl">&nbsp;dashboard</span></button>
+        <button class="mbtn" id="manageBtn" style="display:none"></button>
+      </div>
     </div>
     <div class="bento" id="bento"></div>
   </section>
 </div>
 </div>
+
+<!-- Add / edit dashboard -->
+<div class="dlg" id="dlg">
+  <form class="dlg-box" id="dlgForm" autocomplete="off" novalidate>
+    <div class="dlg-head"><h3 id="fTitle">Add a dashboard</h3><button type="button" class="ib" id="fCancel" aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <label class="fl">Name<input id="fName" maxlength="40" placeholder="e.g. Regalia Façade Progress"></label>
+      <label class="fl">Link<input id="fUrl" type="url" placeholder="https://your-dashboard.vercel.app"></label>
+      <label class="fl">Department<input id="fCat" list="catList" maxlength="30" placeholder="Pick one or type a new one"><datalist id="catList"></datalist></label>
+      <label class="fl">Short description<textarea id="fDesc" rows="2" maxlength="110" placeholder="One line about what it shows"></textarea></label>
+      <div class="fl">Icon<div class="icos" id="fIcons"></div></div>
+      <div class="fl">Colour<div class="sws" id="fColors"></div></div>
+      <label class="chk"><input type="checkbox" id="fLogin"> This dashboard needs a login</label>
+      <div class="ferr" id="fErr"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-danger" id="fDelete">Remove</button>
+      <button type="submit" class="btn btn-gold" id="fSave">Save dashboard</button>
+    </div>
+  </form>
+</div>
+<div class="dlg" id="info">
+  <div class="dlg-box" style="max-width:460px">
+    <div class="dlg-head"><h3>Add a dashboard</h3><button type="button" class="ib" id="infoX" aria-label="Close">✕</button></div>
+    <div class="dlg-body" style="font-size:14.5px;line-height:1.6;color:var(--muted)">
+      <p>New dashboards are added from the hub running on <b style="color:var(--text)">your PC</b>, so that nobody can change the live site from a browser.</p>
+      <p><b style="color:var(--gold-2)">1.</b> Double-click <b style="color:var(--text)">start-hub.bat</b> in the All-Dashboard folder.<br>
+         <b style="color:var(--gold-2)">2.</b> On <b style="color:var(--text)">localhost:6194</b>, click <b style="color:var(--text)">+ Add dashboard</b>, fill the form and save.<br>
+         <b style="color:var(--gold-2)">3.</b> Run <b style="color:var(--text)">git push</b> to publish it here.</p>
+    </div>
+    <div class="dlg-foot"><span></span><a class="btn btn-gold" href="http://localhost:6194/" style="flex:0 0 auto;min-width:200px">Open localhost:6194</a></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <!-- Command palette -->
 <div class="pal" id="pal">
@@ -331,11 +434,12 @@
 
 <script>
 /* =====================================================================
-   DASHBOARDS LIST — to add a new dashboard, just add one block here
+   DASHBOARDS LIST — the live list lives in dashboards.json (edit it with the
+   "Manage" button on localhost). The list below is only a fallback.
    icon options: clipboard, drop, folder, visitor, users, bolt, chart, building
    image: "fms.jpg"  -> (optional) show your own photo in the card instead of the illustration
    ===================================================================== */
-const DASHBOARDS = [
+const DEFAULT_DASHBOARDS = [
   { id:"fms", name:"FMS Dashboard", url:"https://fms-dashboard-ten.vercel.app/login.html",
     category:"Site Operations", desc:"Field management (ASAP) — site tasks, activities and their status in one place.",
     icon:"clipboard", color:"#4A7BC0", login:true },
@@ -355,6 +459,8 @@ const DASHBOARDS = [
     category:"Office & Admin", desc:"QR visitor entry — who is in the office, check-outs and daily reports.",
     icon:"visitor", color:"#8E78D6", login:true }
 ];
+let DASHBOARDS = DEFAULT_DASHBOARDS.slice();   // replaced by dashboards.json when it loads
+const IS_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 /* Put the office photo in this folder as "office.webp" / "office.jpg" / "office.png" */
 const OFFICE_IMAGES = ["office.webp","office.jpg","office.jpeg","office.png","Office.jpg","Office.png","OFFICE.jpg","OFFICE.JPG"];
@@ -406,7 +512,8 @@ tick(); setInterval(tick, 30000);
 $("yr").textContent = new Date().getFullYear();
 
 /* ------------------------------ Stats ------------------------------ */
-const CATS = [...new Set(DASHBOARDS.map(d => d.category))];
+let CATS = [];
+function recomputeCats(){ CATS = [...new Set(DASHBOARDS.map(d => d.category))]; if (active !== "All" && !CATS.includes(active)) active = "All"; }
 let lastOpened = store.get("hg-last", null);
 function renderStats(){
   $("stats").innerHTML = [
@@ -420,7 +527,6 @@ function renderStats(){
     if (target > 0) step();
   });
 }
-$("fCount").textContent = DASHBOARDS.length;
 
 
 /* ------------------- Card illustrations (custom SVG) ------------------- */
@@ -506,11 +612,31 @@ const ART = {
     <text class="gt" x="262" y="136" text-anchor="middle">VISITOR</text>
     <path class="s" d="M226 152h72M236 166h52"/></g>
     <g class="bob"><circle class="gf" cx="320" cy="48" r="16"/><path class="dk" d="M313 48l5 5 9-10"/></g>
+  </svg>`,
+  chart: `<svg viewBox="0 0 360 200">
+    <g class="bob"><rect class="wf w" x="40" y="20" width="280" height="168" rx="16"/>
+    <path class="s" d="M64 160h232M64 124h232M64 88h232"/>
+    <rect class="af a grow" x="84" y="112" width="26" height="48" rx="5"/><rect class="af a grow" style="animation-delay:.1s" x="128" y="92" width="26" height="68" rx="5"/>
+    <rect class="gf grow" style="animation-delay:.2s" x="172" y="66" width="26" height="94" rx="5"/><rect class="af a grow" style="animation-delay:.3s" x="216" y="100" width="26" height="60" rx="5"/>
+    <path class="g" stroke-width="3" d="M84 104l44-22 44-26 44 30 44-40"/><circle class="gf" cx="304" cy="46" r="6"/>
+    <path class="w" d="M64 40h70"/><path class="s" d="M64 52h44"/></g>
+  </svg>`,
+  building: `<svg viewBox="0 0 360 200">
+    <path class="s" d="M20 188h320"/>
+    <g class="bob"><rect class="wf w" x="96" y="40" width="88" height="148" rx="6"/>
+    ${[0,1,2,3,4,5].map(i => `<path class="s" d="M110 ${62+i*20}h18M150 ${62+i*20}h18"/>`).join("")}
+    <rect class="gf" x="128" y="164" width="24" height="24" rx="3"/></g>
+    <rect class="wf w" x="196" y="84" width="72" height="104" rx="6"/>
+    ${[0,1,2,3].map(i => `<path class="a" d="M210 ${104+i*20}h14M240 ${104+i*20}h14"/>`).join("")}
+    <path class="g" stroke-width="3" d="M290 188V54M290 54h-56M290 54l26 22"/><path class="g dash" stroke-dasharray="3 6" d="M246 54v22"/>
+    <rect class="af a" x="238" y="76" width="16" height="12" rx="2"/>
+    <path class="g" d="M60 188v-36M44 168l16-16 16 16"/>
   </svg>`
 };
 function artFor(d){
   if (d.image) return `<img src="${esc(d.image)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:16px;max-height:250px">`;
-  return ART[d.id] || ART[d.icon] || "";
+  const byIcon = { clipboard:"fms", bolt:"mep", drop:"waterproofing", users:"manpower", folder:"file-tracker", visitor:"visitor", chart:"chart", building:"building" };
+  return ART[d.id] || ART[byIcon[d.icon]] || ART.chart;
 }
 const artRO = ("ResizeObserver" in window) ? new ResizeObserver(es => es.forEach(e => e.target.classList.toggle("tiny", e.contentRect.height < 56 || e.contentRect.width < 140))) : null;
 
@@ -540,9 +666,13 @@ addEventListener("resize", moveInd);
 /* ------------------------------ Bento ------------------------------ */
 function renderBento(){
   const list = DASHBOARDS.filter(d => active==="All" || d.category===active);
-  const cols = list.length <= 2 ? Math.max(list.length,1) : list.length === 4 ? 2 : 3;
+  const n = list.length + (managing ? 1 : 0);
+  const cols = n <= 2 ? Math.max(n,1) : n === 4 ? 2 : n <= 6 ? 3 : 4;
+  const rows = Math.max(1, Math.ceil(n / cols));
   $("bento").style.setProperty("--cols", cols);
-  $("bento").style.setProperty("--rows", Math.max(1, Math.ceil(list.length / cols)));
+  $("bento").dataset.cols = cols;
+  $("bento").style.setProperty("--rows", rows);
+  $("bento").classList.toggle("scroll", rows > 3);
   $("bento").innerHTML = list.map((d,i) => `
     <article class="tile" style="--c:${d.color};animation-delay:${i*60}ms" data-id="${d.id}">
       <div class="spot"></div><div class="glow"></div>
@@ -559,9 +689,22 @@ function renderBento(){
         <a class="btn btn-gold" href="${esc(d.url)}" target="_blank" rel="noopener" data-open="${d.id}">Open ${ARROW}</a>
         <button class="btn btn-ghost" data-view="${d.id}">View here</button>
       </div>
-    </article>`).join("");
+      <div class="t-mng">
+        <button class="mi" title="Move earlier" data-mv="-1" data-id="${d.id}">‹</button>
+        <button class="mi" title="Move later" data-mv="1" data-id="${d.id}">›</button>
+        <button class="mi wide" title="Edit" data-edit="${d.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg> Edit</button>
+        <button class="mi del" title="Remove" data-del="${d.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+    </article>`).join("") + (managing ? `
+    <button class="tile add-tile" id="addTile" style="animation-delay:${list.length*60}ms">
+      <span class="plus">+</span><b>Add dashboard</b><small>New project or dashboard link</small>
+    </button>` : "");
+  if ($("addTile")) $("addTile").onclick = () => openForm(null);
+  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openForm(b.dataset.edit));
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => removeDash(b.dataset.del));
+  document.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => moveDash(b.dataset.id, +b.dataset.mv));
   if (artRO) document.querySelectorAll(".art").forEach(a => artRO.observe(a));
-  document.querySelectorAll(".tile").forEach(tile => {
+  document.querySelectorAll(".tile:not(.add-tile)").forEach(tile => {
     tile.addEventListener("pointermove", e => {
       const r = tile.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       tile.style.setProperty("--mx", x + "px"); tile.style.setProperty("--my", y + "px");
@@ -574,6 +717,114 @@ function renderBento(){
   document.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", () => markOpened(a.dataset.open)));
 }
 function markOpened(id){ lastOpened = id; store.set("hg-last", id); }
+
+
+/* ------------------------- Manage dashboards ------------------------- */
+let managing = false;
+try { managing = IS_LOCAL && sessionStorage.getItem("hg-manage") === "1"; } catch(e){}
+const COLORS = ["#4A7BC0","#D9A246","#2FA3B5","#3FA66B","#C27A45","#8E78D6","#D9576B","#5FA8E8"];
+let editId = null;
+
+function setManaging(on){
+  managing = on; document.body.classList.toggle("managing", on);
+  try { sessionStorage.setItem("hg-manage", on ? "1" : "0"); } catch(e){}
+  $("manageBtn").innerHTML = on ? "✓ Done" : MANAGE_LABEL;
+  $("manageBtn").classList.toggle("on", on);
+  renderBento();
+}
+const MANAGE_LABEL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg> Manage';
+
+function toast(msg, bad){
+  const t = $("toast"); t.innerHTML = msg; t.className = "toast show" + (bad ? " bad" : "");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "toast", bad ? 7000 : 4200);
+}
+
+async function saveAll(okMsg){
+  try {
+    const r = await fetch("/api/dashboards", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(DASHBOARDS, null, 2) });
+    if (!r.ok) throw new Error(await r.text() || r.status);
+    toast(okMsg + " Saved to <b>dashboards.json</b> — run <b>git push</b> to publish it live.");
+    return true;
+  } catch(e) {
+    toast("Could not save. Close the hub's black window and start <b>start-hub.bat</b> again, then retry.", true);
+    return false;
+  }
+}
+
+function refreshAll(){ recomputeCats(); $("fCount").textContent = DASHBOARDS.length; renderStats(); renderTabs(); renderBento(); }
+
+function slug(t){ return (t || "dashboard").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "dashboard"; }
+
+function openForm(id){
+  editId = id;
+  const d = id ? DASHBOARDS.find(x => x.id === id) : null;
+  $("fTitle").textContent = d ? "Edit dashboard" : "Add a dashboard";
+  $("fName").value = d ? d.name : "";
+  $("fUrl").value = d ? d.url : "";
+  $("fCat").value = d ? d.category : (active !== "All" ? active : "");
+  $("fDesc").value = d ? (d.desc || "") : "";
+  $("fLogin").checked = d ? !!d.login : false;
+  $("catList").innerHTML = CATS.map(c => `<option value="${esc(c)}">`).join("");
+  const icon = d ? d.icon : "chart";
+  $("fIcons").innerHTML = Object.keys(ICONS).map(k => `<label class="ico"><input type="radio" name="fIcon" value="${k}" ${k===icon?"checked":""}><span title="${k}">${svg(k, 20, 2)}</span></label>`).join("");
+  const color = d ? d.color : COLORS[DASHBOARDS.length % COLORS.length];
+  $("fColors").innerHTML = COLORS.map(c => `<label class="sw"><input type="radio" name="fColor" value="${c}" ${c.toLowerCase()===String(color).toLowerCase()?"checked":""}><span style="background:${c}"></span></label>`).join("")
+    + `<label class="sw custom" title="Custom colour"><input type="color" id="fCustom" value="${color}"><span>+</span></label>`;
+  $("fCustom").oninput = () => document.querySelectorAll('[name=fColor]').forEach(r => r.checked = false);
+  $("fErr").textContent = "";
+  $("fDelete").style.display = d ? "" : "none";
+  $("dlg").classList.add("open");
+  setTimeout(() => $("fName").focus(), 40);
+}
+function closeForm(){ $("dlg").classList.remove("open"); }
+
+async function submitForm(e){
+  e.preventDefault();
+  const name = $("fName").value.trim(), url = $("fUrl").value.trim(), cat = $("fCat").value.trim();
+  if (!name) return $("fErr").textContent = "Please enter a name.";
+  if (!/^https?:\/\/\S+\.\S+/i.test(url)) return $("fErr").textContent = "Please enter a full link starting with https://";
+  if (!cat) return $("fErr").textContent = "Please choose or type a department.";
+  const picked = document.querySelector('[name=fColor]:checked');
+  const item = {
+    name, url, category: cat,
+    desc: $("fDesc").value.trim(),
+    icon: (document.querySelector('[name=fIcon]:checked') || {}).value || "chart",
+    color: picked ? picked.value : $("fCustom").value,
+    login: $("fLogin").checked
+  };
+  const before = JSON.stringify(DASHBOARDS);
+  if (editId) {
+    const i = DASHBOARDS.findIndex(x => x.id === editId);
+    DASHBOARDS[i] = Object.assign({}, DASHBOARDS[i], item);
+  } else {
+    let id = slug(name), k = 2;
+    while (DASHBOARDS.some(x => x.id === id)) id = slug(name) + "-" + k++;
+    DASHBOARDS.push(Object.assign({ id }, item));
+  }
+  $("fSave").disabled = true;
+  const ok = await saveAll(editId ? "Changes saved." : "“" + esc(name) + "” added.");
+  $("fSave").disabled = false;
+  if (!ok) { DASHBOARDS = JSON.parse(before); return; }
+  closeForm(); refreshAll();
+}
+
+async function removeDash(id){
+  const d = DASHBOARDS.find(x => x.id === id); if (!d) return;
+  if (!confirm("Remove “" + d.name + "” from the hub?\n\nThis only removes the card. The dashboard itself is not affected.")) return;
+  const before = JSON.stringify(DASHBOARDS);
+  DASHBOARDS = DASHBOARDS.filter(x => x.id !== id);
+  if (!(await saveAll("“" + esc(d.name) + "” removed."))) { DASHBOARDS = JSON.parse(before); return; }
+  closeForm(); refreshAll();
+}
+
+async function moveDash(id, dir){
+  const i = DASHBOARDS.findIndex(x => x.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= DASHBOARDS.length) return;
+  const before = JSON.stringify(DASHBOARDS);
+  [DASHBOARDS[i], DASHBOARDS[j]] = [DASHBOARDS[j], DASHBOARDS[i]];
+  refreshAll();
+  if (!(await saveAll("Order updated."))) { DASHBOARDS = JSON.parse(before); refreshAll(); }
+}
 
 /* ------------------------- Command palette ------------------------- */
 let palSel = 0, palItems = [];
@@ -648,15 +899,17 @@ $("vHintX").onclick = () => V.hint.classList.remove("show");
 /* ---------------------------- Keyboard ---------------------------- */
 document.addEventListener("keydown", e => {
   const typing = /input|textarea/i.test(document.activeElement.tagName);
+  if (e.key === "Escape" && $("info").classList.contains("open")) { $("info").classList.remove("open"); return; }
+  if ($("dlg").classList.contains("open") && e.key !== "Escape") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("pal").classList.contains("open") ? closePal() : openPal(); return; }
   if (e.key === "/" && !typing && !V.cur){ e.preventDefault(); openPal(); return; }
-  if (e.key === "Escape"){ if ($("pal").classList.contains("open")) closePal(); else if (V.cur) closeViewer(); }
+  if (e.key === "Escape"){ if ($("dlg").classList.contains("open")) closeForm(); else if ($("pal").classList.contains("open")) closePal(); else if (V.cur) closeViewer(); }
 });
 
 /* ------------------- Live reload (localhost only) ------------------- */
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   $("liveTag").style.display = "inline";
-  const WATCH = ["index.html", ...OFFICE_IMAGES.slice(0, 4)];
+  const WATCH = ["index.html", "dashboards.json", ...OFFICE_IMAGES.slice(0, 4)];
   const sig = async () => (await Promise.all(WATCH.map(f =>
     fetch(f + "?_=" + Date.now(), { cache:"no-store" })
       .then(r => r.ok ? r.arrayBuffer() : new ArrayBuffer(0))
@@ -667,10 +920,31 @@ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
 }
 
 /* ------------------------------ Init ------------------------------ */
-renderStats(); renderTabs(); renderBento();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
-const m = location.hash.match(/view=([\w-]+)/);
-if (m) openViewer(m[1], true);
+$("manageBtn").innerHTML = MANAGE_LABEL;
+$("manageBtn").style.display = IS_LOCAL ? "" : "none";
+$("manageBtn").onclick = () => setManaging(!managing);
+$("addBtn").onclick = () => IS_LOCAL ? openForm(null) : $("info").classList.add("open");
+$("infoX").onclick = () => $("info").classList.remove("open");
+$("info").addEventListener("click", e => { if (e.target.id === "info") $("info").classList.remove("open"); });
+$("dlgForm").addEventListener("submit", submitForm);
+$("fCancel").onclick = closeForm;
+$("fDelete").onclick = () => editId && removeDash(editId);
+$("dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeForm(); });
+
+fetch("dashboards.json?_=" + Date.now(), { cache:"no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (Array.isArray(j) && j.length) DASHBOARDS = j; })
+  .catch(() => {})
+  .finally(() => {
+    recomputeCats();
+    $("fCount").textContent = DASHBOARDS.length;
+    document.body.classList.toggle("managing", managing);
+    if (managing) { $("manageBtn").innerHTML = "✓ Done"; $("manageBtn").classList.add("on"); }
+    renderStats(); renderTabs(); renderBento();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
+    const m = location.hash.match(/view=([\w-]+)/);
+    if (m) openViewer(m[1], true);
+  });
 </script>
 </body>
 </html>
