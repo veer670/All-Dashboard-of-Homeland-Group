@@ -755,12 +755,17 @@ async function submitLogin(e){
   $("loginGo").disabled = true; $("loginErr").textContent = "";
   try {
     const ok = await rpc("hub_check", { p_password: pw });
-    if (!ok) { $("loginErr").textContent = "Wrong password. Please try again."; return; }
+    if (ok !== true) { $("loginErr").textContent = "Wrong password (checked by the online database). Please try again."; return; }
     adminPw = pw; try { sessionStorage.setItem("hg-admin", pw); } catch(e){}
     const cb = afterLogin; $("login").classList.remove("open"); afterLogin = null;
     if (cb) cb();
   } catch(err) {
-    $("loginErr").textContent = /hub_check|function|schema cache/i.test(err.message) ? "The online database is not set up yet (run supabase-hub.sql once)." : "Could not connect. Check your internet and try again.";
+    console.error("Hub login error:", err);
+    $("loginErr").textContent = /hub_check|function|schema cache/i.test(err.message)
+      ? "The online database is not set up yet (run supabase-hub.sql once)."
+      : /failed to fetch|network|load failed/i.test(err.message)
+        ? "Could not reach the online database (it may be paused in Supabase). Details: " + err.message
+        : "Online database error: " + err.message;
   } finally { $("loginGo").disabled = false; }
 }
 async function changePassword(){
